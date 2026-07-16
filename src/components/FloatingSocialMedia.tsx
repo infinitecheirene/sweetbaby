@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import {
-  Plus,
-  X,
-  MessageCircle,
+    Plus,
+    X,
+    MessageCircle,
 } from "lucide-react";
 
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -40,121 +40,115 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 )
 
 const socialLinks = [
-  {
-    name: "Facebook",
-    icon: FacebookIcon,
-    href: "#",
-  },
-  {
-    name: "Instagram",
-    icon: InstagramIcon,
-    href: "#",
-  },
-  {
-    name: "TikTok",
-    icon: TikTokIcon,
-    href: "#",
-  },
-  {
-    name: "YouTube",
-    icon: YouTubeIcon,
-    href: "#",
-  },
-  {
-    name: "Messenger",
-    icon: MessageCircle,
-    href: "#",
-  },
+    {
+        name: "Facebook",
+        icon: FacebookIcon,
+        href: "#",
+    },
+    {
+        name: "Instagram",
+        icon: InstagramIcon,
+        href: "#",
+    },
+    {
+        name: "TikTok",
+        icon: TikTokIcon,
+        href: "#",
+    },
+    {
+        name: "YouTube",
+        icon: YouTubeIcon,
+        href: "#",
+    },
+    {
+        name: "Messenger",
+        icon: MessageCircle,
+        href: "#",
+    },
 ];
 
 export default function FloatingSocialMedia() {
-  const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(false);
 
-  return (
-    <>
-      {/* Desktop */}
+    return (
+        <>
+            {/* Desktop */}
+            <div className="hidden lg:flex fixed right-8 bottom-8 z-50 flex-col items-end gap-4">
+                {socialLinks.map((social, i) => {
+                    const Icon = social.icon;
+                    return (
+                        <a
+                            key={social.name}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`group flex items-center gap-3 rounded-full bg-white
+                                    shadow-xl border border-blue-100 px-5 py-3
+                                    transition-all duration-300 hover:bg-[#FEF22B]
+                                    ${open
+                                    ? "translate-y-0 opacity-100"
+                                    : "translate-y-5 opacity-0 pointer-events-none"
+                                }`}
+                            style={{
+                                transitionDelay: `${i * 70}ms`,
+                            }}
+                        >
+                            <span className="text-sm font-semibold text-[#2E54A5]">
+                                {social.name}
+                            </span>
 
-      <div className="hidden lg:flex fixed right-8 bottom-8 z-50 flex-col items-end gap-4">
-        {socialLinks.map((social, i) => {
-          const Icon = social.icon;
+                            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2E54A5] text-white group-hover:bg-white group-hover:text-[#2E54A5] transition">
+                                <Icon className="h-5 w-5" />
+                            </div>
+                        </a>
+                    );
+                })}
 
-          return (
-            <a
-              key={social.name}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group flex items-center gap-3 rounded-full bg-white
-              shadow-xl border border-blue-100 px-5 py-3
-              transition-all duration-300 hover:bg-[#FEF22B]
-              ${
-                open
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0 pointer-events-none"
-              }`}
-              style={{
-                transitionDelay: `${i * 70}ms`,
-              }}
-            >
-              <span className="text-sm font-semibold text-[#2E54A5]">
-                {social.name}
-              </span>
+                <button
+                    onClick={() => setOpen(!open)}
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-[#2E54A5] text-white shadow-2xl transition hover:scale-110 hover:bg-[#24448a]"
+                >
+                    {open ? (
+                        <X className="h-7 w-7" />
+                    ) : (
+                        <Plus className="h-7 w-7" />
+                    )}
+                </button>
+            </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2E54A5] text-white group-hover:bg-white group-hover:text-[#2E54A5] transition">
-                <Icon className="h-5 w-5" />
-              </div>
-            </a>
-          );
-        })}
+            {/* Mobile */}
+            <div className="lg:hidden fixed right-6 bottom-6 z-50">
+                <div
+                    className={`absolute bottom-20 right-0 flex flex-col gap-3 transition-all duration-300 ${open
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 translate-y-5 pointer-events-none"
+                        }`}
+                >
+                    {socialLinks.map((social) => {
+                        const Icon = social.icon;
+                        return (
+                            <a
+                                key={social.name}
+                                href={social.href}
+                                className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg border border-blue-100 text-[#2E54A5] hover:bg-[#FEF22B]"
+                            >
+                                <Icon className="h-6 w-6" />
+                            </a>
+                        );
+                    })}
+                </div>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-[#2E54A5] text-white shadow-2xl transition hover:scale-110 hover:bg-[#24448a]"
-        >
-          {open ? (
-            <X className="h-7 w-7" />
-          ) : (
-            <Plus className="h-7 w-7" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile */}
-
-      <div className="lg:hidden fixed right-6 bottom-6 z-50">
-        <div
-          className={`absolute bottom-20 right-0 flex flex-col gap-3 transition-all duration-300 ${
-            open
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-5 pointer-events-none"
-          }`}
-        >
-          {socialLinks.map((social) => {
-            const Icon = social.icon;
-
-            return (
-              <a
-                key={social.name}
-                href={social.href}
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg border border-blue-100 text-[#2E54A5] hover:bg-[#FEF22B]"
-              >
-                <Icon className="h-6 w-6" />
-              </a>
-            );
-          })}
-        </div>
-
-        <button
-          onClick={() => setOpen(!open)}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-[#2E54A5] text-white shadow-2xl"
-        >
-          {open ? (
-            <X className="h-7 w-7" />
-          ) : (
-            <Plus className="h-7 w-7" />
-          )}
-        </button>
-      </div>
-    </>
-  );
+                <button
+                    onClick={() => setOpen(!open)}
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-[#2E54A5] text-white shadow-2xl"
+                >
+                    {open ? (
+                        <X className="h-7 w-7" />
+                    ) : (
+                        <Plus className="h-7 w-7" />
+                    )}
+                </button>
+            </div>
+        </>
+    );
 }

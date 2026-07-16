@@ -39,12 +39,12 @@ export default function Footer() {
                     <div className="lg:col-span-5">
                         <Image
                             src="/sweetbaby_logo.png"
-                            alt="SweetBaby"
+                            alt="Sweet Baby"
                             width={170}
                             height={70}
                             className="h-auto"
                         />
-                        <p className="mt-8 max-w-md text-lg leading-relaxed text-gray-600">
+                        <p className="mt-8 max-w-md text-md leading-relaxed text-gray-600">
                             Thoughtfully crafted baby essentials designed to keep every little
                             moment soft, safe, and full of love.
                         </p>
@@ -53,7 +53,7 @@ export default function Footer() {
                     {/* Links */}
                     <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-10">
                         <div>
-                            <h4 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-blue-900">
+                            <h4 className="mb-6 text-lg font-bold uppercase tracking-[0.2em] text-blue-900">
                                 Shop
                             </h4>
                             <ul className="space-y-4">
@@ -71,7 +71,7 @@ export default function Footer() {
                         </div>
 
                         <div>
-                            <h4 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-blue-900">
+                            <h4 className="mb-6 text-lg font-bold uppercase tracking-[0.2em] text-blue-900">
                                 Company
                             </h4>
                             <ul className="space-y-4">
@@ -89,7 +89,7 @@ export default function Footer() {
                         </div>
 
                         <div>
-                            <h4 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-blue-900">
+                            <h4 className="mb-6 text-lg font-bold uppercase tracking-[0.2em] text-blue-900">
                                 Connect
                             </h4>
                             <div className="space-y-3 text-gray-600">

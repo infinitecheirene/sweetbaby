@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navigation from "../components/Navigation";
+import Footer from "../components/Footer";
 import FloatingSocialMedia from "../components/FloatingSocialMedia";
 
 const geistSans = Geist({
@@ -120,8 +123,6 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
   },
 
-  manifest: "/site.webmanifest",
-
   verification: {
     // Add these when available
     // google: "GOOGLE_VERIFICATION_CODE",
@@ -142,7 +143,21 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Background */}
+        <div className="fixed inset-0 -z-10">
+          <Image
+            src="/background.jpg"
+            alt=""
+            fill
+            priority
+            className="object-cover"
+          />
+          {/* Soft wash so content stays readable over the photo */}
+          <div className="absolute inset-0 bg-white/60" />
+        </div>
+        <Navigation />
         {children}
+        <Footer />
         <FloatingSocialMedia />
       </body>
     </html>

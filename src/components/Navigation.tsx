@@ -6,11 +6,10 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-    { name: "Home", href: "#" },
-    { name: "About", href: "#about" },
-    { name: "Products", href: "#products" },
-    { name: "Why SweetBaby", href: "#why" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -34,7 +33,7 @@ export default function Navbar() {
                 <div
                     className={`flex items-center justify-between transition-all duration-500 ease-out ${scrolled
                             ? "h-20 rounded-full border border-blue-100 bg-white/70 px-6 shadow-xl shadow-blue-200/30 backdrop-blur-2xl"
-                            : "h-20 rounded-none border-b border-[#FFE8F1] bg-white px-6 sm:px-10"
+                            : "h-20 rounded-none border-b border-amber-200/40 px-6 sm:px-10 bg-amber-50 shadow-sm"
                         }`}
                 >
                     {/* Logo */}
@@ -55,14 +54,14 @@ export default function Navbar() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="rounded-full p-3 text-md font-semibold hover:text-bold text-gray-700 transition-colors duration-300 hover:text-blue-800"
+                                className="rounded-full p-3 text-md font-sans font-semibold hover:text-bold text-gray-700 transition-colors duration-300 hover:text-blue-800"
                             >
                                 {link.name}
                             </Link>
                         ))}
 
                         <Link
-                            href="#shop"
+                            href="/products"
                             className="ml-3 rounded-full bg-[#FEF22B] text-blue-900 px-6 py-2.5 text-md font-semibold shadow-lg transition-all hover:scale-105 hover:shadow-blue-300/40"
                         >
                             Shop Now
